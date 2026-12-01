@@ -42,12 +42,20 @@
     </section>
 
     <section id="calendarView" class="view">
-      <div class="section-heading"><div><p class="eyebrow">Планирование</p><h2 id="calendarTitle">Календарь</h2><p class="muted">Выбирай день и смотри его задачи.</p></div><div class="calendar-controls"><button id="prevMonth" class="secondary-button">‹</button><button id="todayMonth" class="secondary-button">Сегодня</button><button id="nextMonth" class="secondary-button">›</button></div></div>
+      <div class="section-heading"><div><p class="eyebrow">Планирование</p><h2 id="calendarTitle">Календарь</h2><p class="muted">Выбирай день, задачи и заметки.</p></div><div class="calendar-controls"><button id="prevMonth" class="secondary-button">‹</button><button id="todayMonth" class="secondary-button">Сегодня</button><button id="nextMonth" class="secondary-button">›</button></div></div>
       <div class="calendar-card">
         <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
         <div id="calendarGrid" class="calendar-grid"></div>
       </div>
-      <div class="calendar-day-panel"><div><p class="eyebrow" id="selectedDateLabel">Выбранный день</p><h2 id="selectedDateTitle">Сегодня</h2></div><div id="selectedDayTasks" class="selected-day-tasks"></div></div>
+      <div class="calendar-day-panel">
+        <div class="calendar-day-head"><div><p class="eyebrow" id="selectedDateLabel">Выбранный день</p><h2 id="selectedDateTitle">Сегодня</h2></div><button id="addTaskSelected" class="secondary-button">＋ Задача в этот день</button></div>
+        <div id="selectedDayTasks" class="selected-day-tasks"></div>
+        <div class="day-note">
+          <div><p class="eyebrow">Итоги дня</p><h3>Заметка</h3><p class="muted">Запиши мысли, результаты или планы на завтра.</p></div>
+          <textarea id="dayNote" maxlength="1000" placeholder="Как прошёл этот день? Что получилось? Что хочется изменить завтра?"></textarea>
+          <div class="note-actions"><span id="noteSaved" class="note-saved"></span><button id="saveNote" class="primary-button">Сохранить заметку</button></div>
+        </div>
+      </div>
     </section>
 
     <section id="routineView" class="view"><div class="section-heading"><div><h2>Распорядок</h2><p class="muted">Базовый шаблон дня можно менять под себя.</p></div></div><div id="routineList" class="routine-list"></div></section>
@@ -62,7 +70,8 @@
 <dialog id="taskDialog"><form method="dialog" id="taskForm" class="dialog-card">
   <div class="dialog-header"><div><p class="eyebrow">Новая задача</p><h2>Добавить в день</h2></div><button value="cancel" class="icon-button">×</button></div>
   <label>Название<input id="taskTitle" required maxlength="80" placeholder="Например, зарядка 15 минут" /></label>
-  <div class="form-grid"><label>Время<input id="taskTime" type="time" /></label><label>Категория<select id="taskCategory"><option>Утро</option><option>Работа</option><option>Здоровье</option><option>Личное</option><option>Вечер</option></select></label></div>
+  <div class="form-grid"><label>Дата<input id="taskDate" type="date" required /></label><label>Время<input id="taskTime" type="time" /></label></div>
+  <label>Категория<select id="taskCategory"><option>Утро</option><option>Работа</option><option>Здоровье</option><option>Личное</option><option>Вечер</option></select></label>
   <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" class="primary-button">Добавить</button></div>
 </form></dialog>
 <script src="app.js"></script>
