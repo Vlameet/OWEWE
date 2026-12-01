@@ -3,85 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <meta name="description" content="OWEWE — распорядок дня, чек-лист и прогресс." />
+  <meta name="theme-color" content="#060b14" />
+  <meta name="description" content="OWEWE — распорядок дня, календарь, чек-лист и прогресс." />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
   <title>OWEWE — Мой день</title>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">O</div><div><strong>OWEWE</strong><span>Мой день</span></div></div>
-      <nav class="nav">
-        <button class="nav-item active" data-view="today">Сегодня</button>
-        <button class="nav-item" data-view="routine">Распорядок</button>
-        <button class="nav-item" data-view="stats">Прогресс</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <button id="themeToggle" class="ghost-button">Тёмная тема</button>
-        <div class="streak-card"><span>🔥 Серия</span><strong id="streakValue">0 дней</strong></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">O</div><div><strong>OWEWE</strong><span>Мой день</span></div></div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="today">Сегодня</button>
+      <button class="nav-item" data-view="calendar">Календарь</button>
+      <button class="nav-item" data-view="routine">Распорядок</button>
+      <button class="nav-item" data-view="stats">Прогресс</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="themeToggle" class="ghost-button">Тёмная тема</button>
+      <div class="streak-card"><span>🔥 Серия</span><strong id="streakValue">0 дней</strong></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow" id="dateLabel">Сегодня</p><h1 id="greeting">Добрый день</h1></div>
+      <button id="addTaskTop" class="primary-button">＋ Добавить задачу</button>
+    </header>
+
+    <section id="todayView" class="view active-view">
+      <div class="hero-card">
+        <div><p class="muted">Прогресс сегодня</p><div class="progress-row"><strong id="progressPercent">0%</strong><span id="progressCount">0 из 0</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div>
+        <div class="progress-ring" id="progressRing"><span id="ringValue">0%</span></div>
       </div>
-    </aside>
+      <div class="section-heading"><div><h2>План на сегодня</h2><p class="muted">Отмечай выполненное и двигайся дальше.</p></div><button id="clearCompleted" class="text-button">Скрыть выполненные</button></div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-icon">✓</div><h3>День свободен</h3><p>Добавь первую задачу и начни формировать свой день.</p><button class="primary-button" id="emptyAdd">Добавить задачу</button></div>
+    </section>
 
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow" id="dateLabel">Сегодня</p>
-          <h1 id="greeting">Добрый день</h1>
-        </div>
-        <button id="addTaskTop" class="primary-button">＋ Добавить задачу</button>
-      </header>
-
-      <section id="todayView" class="view active-view">
-        <div class="hero-card">
-          <div>
-            <p class="muted">Прогресс сегодня</p>
-            <div class="progress-row"><strong id="progressPercent">0%</strong><span id="progressCount">0 из 0</span></div>
-            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
-          </div>
-          <div class="progress-ring" id="progressRing"><span id="ringValue">0%</span></div>
-        </div>
-
-        <div class="section-heading">
-          <div><h2>План на сегодня</h2><p class="muted">Отмечай выполненное и двигайся дальше.</p></div>
-          <button id="clearCompleted" class="text-button">Скрыть выполненные</button>
-        </div>
-        <div id="taskList" class="task-list"></div>
-        <div id="emptyState" class="empty-state hidden">
-          <div class="empty-icon">✓</div><h3>День свободен</h3><p>Добавь первую задачу и начни формировать свой день.</p>
-          <button class="primary-button" id="emptyAdd">Добавить задачу</button>
-        </div>
-      </section>
-
-      <section id="routineView" class="view">
-        <div class="section-heading"><div><h2>Распорядок</h2><p class="muted">Базовый шаблон дня можно менять под себя.</p></div></div>
-        <div id="routineList" class="routine-list"></div>
-      </section>
-
-      <section id="statsView" class="view">
-        <div class="stats-grid">
-          <div class="stat-card"><span>Задач выполнено</span><strong id="statDone">0</strong><small>за всё время</small></div>
-          <div class="stat-card"><span>Дней закрыто</span><strong id="statDays">0</strong><small>100% выполнения</small></div>
-          <div class="stat-card"><span>Лучшая серия</span><strong id="statBest">0</strong><small>дней подряд</small></div>
-        </div>
-        <div class="section-heading"><div><h2>Последние 7 дней</h2><p class="muted">Твой ритм выполнения.</p></div></div>
-        <div id="weekChart" class="week-chart"></div>
-      </section>
-    </main>
-  </div>
-
-  <dialog id="taskDialog">
-    <form method="dialog" id="taskForm" class="dialog-card">
-      <div class="dialog-header"><div><p class="eyebrow">Новая задача</p><h2>Добавить в день</h2></div><button value="cancel" class="icon-button">×</button></div>
-      <label>Название<input id="taskTitle" required maxlength="80" placeholder="Например, зарядка 15 минут" /></label>
-      <div class="form-grid">
-        <label>Время<input id="taskTime" type="time" /></label>
-        <label>Категория<select id="taskCategory"><option>Утро</option><option>Работа</option><option>Здоровье</option><option>Личное</option><option>Вечер</option></select></label>
+    <section id="calendarView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">Планирование</p><h2 id="calendarTitle">Календарь</h2><p class="muted">Выбирай день и смотри его задачи.</p></div><div class="calendar-controls"><button id="prevMonth" class="secondary-button">‹</button><button id="todayMonth" class="secondary-button">Сегодня</button><button id="nextMonth" class="secondary-button">›</button></div></div>
+      <div class="calendar-card">
+        <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
       </div>
-      <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" class="primary-button">Добавить</button></div>
-    </form>
-  </dialog>
-  <script src="app.js"></script>
+      <div class="calendar-day-panel"><div><p class="eyebrow" id="selectedDateLabel">Выбранный день</p><h2 id="selectedDateTitle">Сегодня</h2></div><div id="selectedDayTasks" class="selected-day-tasks"></div></div>
+    </section>
+
+    <section id="routineView" class="view"><div class="section-heading"><div><h2>Распорядок</h2><p class="muted">Базовый шаблон дня можно менять под себя.</p></div></div><div id="routineList" class="routine-list"></div></section>
+
+    <section id="statsView" class="view">
+      <div class="stats-grid"><div class="stat-card"><span>Задач выполнено</span><strong id="statDone">0</strong><small>за всё время</small></div><div class="stat-card"><span>Дней закрыто</span><strong id="statDays">0</strong><small>100% выполнения</small></div><div class="stat-card"><span>Лучшая серия</span><strong id="statBest">0</strong><small>дней подряд</small></div></div>
+      <div class="section-heading"><div><h2>Последние 7 дней</h2><p class="muted">Твой ритм выполнения.</p></div></div><div id="weekChart" class="week-chart"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="taskDialog"><form method="dialog" id="taskForm" class="dialog-card">
+  <div class="dialog-header"><div><p class="eyebrow">Новая задача</p><h2>Добавить в день</h2></div><button value="cancel" class="icon-button">×</button></div>
+  <label>Название<input id="taskTitle" required maxlength="80" placeholder="Например, зарядка 15 минут" /></label>
+  <div class="form-grid"><label>Время<input id="taskTime" type="time" /></label><label>Категория<select id="taskCategory"><option>Утро</option><option>Работа</option><option>Здоровье</option><option>Личное</option><option>Вечер</option></select></label></div>
+  <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" class="primary-button">Добавить</button></div>
+</form></dialog>
+<script src="app.js"></script>
 </body>
 </html>
