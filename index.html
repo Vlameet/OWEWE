@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#060b14" />
   <meta name="description" content="OWEWE — распорядок дня, календарь, чек-лист и прогресс." />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OWEWE" />
   <link rel="stylesheet" href="styles.css" />
   <title>OWEWE — Мой день</title>
 </head>
@@ -76,6 +80,7 @@
   <p id="recurrenceHint" class="form-hint">Повторение создаст задачи на следующие 30 дней.</p>
   <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" id="taskSubmit" class="primary-button">Добавить</button></div>
 </form></dialog>
-<script src="app.js"></script>
+<script src="./app.js"></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));</script>
 </body>
 </html>
