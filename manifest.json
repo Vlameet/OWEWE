@@ -1,10 +1,16 @@
 {
-  "name":"OWEWE — Мой день",
-  "short_name":"OWEWE",
-  "start_url":"/",
-  "display":"standalone",
-  "background_color":"#f4f6f8",
-  "theme_color":"#111827",
-  "lang":"ru",
-  "icons":[]
+  "id": "./",
+  "name": "OWEWE — Мой день",
+  "short_name": "OWEWE",
+  "description": "Распорядок дня, календарь, чек-лист и прогресс.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "lang": "ru",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
 }
