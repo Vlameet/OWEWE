@@ -68,11 +68,13 @@
 </div>
 
 <dialog id="taskDialog"><form method="dialog" id="taskForm" class="dialog-card">
-  <div class="dialog-header"><div><p class="eyebrow">Новая задача</p><h2>Добавить в день</h2></div><button value="cancel" class="icon-button">×</button></div>
+  <div class="dialog-header"><div><p class="eyebrow" id="dialogEyebrow">Новая задача</p><h2 id="dialogTitle">Добавить в день</h2></div><button value="cancel" class="icon-button">×</button></div>
   <label>Название<input id="taskTitle" required maxlength="80" placeholder="Например, зарядка 15 минут" /></label>
   <div class="form-grid"><label>Дата<input id="taskDate" type="date" required /></label><label>Время<input id="taskTime" type="time" /></label></div>
   <label>Категория<select id="taskCategory"><option>Утро</option><option>Работа</option><option>Здоровье</option><option>Личное</option><option>Вечер</option></select></label>
-  <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" class="primary-button">Добавить</button></div>
+  <label>Повторение<select id="taskRecurrence"><option value="none">Не повторять</option><option value="daily">Каждый день</option><option value="weekdays">По будням</option><option value="weekly">Раз в неделю</option></select></label>
+  <p id="recurrenceHint" class="form-hint">Повторение создаст задачи на следующие 30 дней.</p>
+  <div class="dialog-actions"><button value="cancel" class="secondary-button">Отмена</button><button value="default" id="taskSubmit" class="primary-button">Добавить</button></div>
 </form></dialog>
 <script src="app.js"></script>
 </body>
